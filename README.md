@@ -154,7 +154,7 @@ Grivence/
 
 ## 📡 API Endpoints
 
-Base URL: `/api/photos` (Production: `https://grivencebackendw.onrender.com/api/photos`)
+Base URL: `/api/photos` (Production: `https://grivencebackendw.onrender.com/api/photos`). The frontend builds this path from `VITE_API_BASE_URL`.
 
 | Method | Endpoint | Description | Request Body / Params |
 |---|---|---|---|
@@ -179,10 +179,15 @@ VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
 
+# Backend API base URL (the frontend appends /api/photos)
+VITE_API_BASE_URL=http://localhost:5000
+
 # Supabase (Optional / Admin Management)
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
+
+For preview or production deployments, set `VITE_API_BASE_URL` to that environment's backend origin (for example, `https://grivencebackendw.onrender.com`). If unset, the frontend uses `http://localhost:5000`.
 
 ### 2. Backend Environment Variables (`/backend/.env`)
 
@@ -256,7 +261,7 @@ MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/grievance_db?r
 The project includes a `vercel.json` file pre-configured for SPA client-side routing.
 1. Connect your repository to [Vercel](https://vercel.com).
 2. Set the build command to `npm run build` and output directory to `dist`.
-3. Configure the frontend environment variables (`VITE_FIREBASE_*`, `VITE_SUPABASE_*`).
+3. Configure the frontend environment variables (`VITE_API_BASE_URL`, `VITE_FIREBASE_*`, `VITE_SUPABASE_*`).
 4. Deploy!
 
 ### Backend (Render / Railway / VPS)

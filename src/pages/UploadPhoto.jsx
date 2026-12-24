@@ -4,6 +4,7 @@ import { useState, useRef } from "react"
 import { v4 as uuidv4 } from "uuid"
 import { Upload, ImageIcon, MapPin, FileText, X, Check, Loader2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { PHOTOS_API_URL } from "../api"
 
 export default function UploadPhoto() {
   const [file, setFile] = useState(null)
@@ -59,7 +60,7 @@ export default function UploadPhoto() {
       }
 
       // Send to Express Backend
-      const response = await fetch('https://grivencebackendw.onrender.com/api/photos', {
+      const response = await fetch(PHOTOS_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

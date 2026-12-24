@@ -3,6 +3,7 @@ import { Search, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Lottie from 'lottie-react';
 import emptyAnimation from '../assets/search.json';
+import { PHOTOS_API_URL } from '../api';
 
 export default function ViewPhoto() {
   const [code, setCode] = useState('');
@@ -25,7 +26,7 @@ export default function ViewPhoto() {
     setIsLoading(true);
     setError('');
     try {
-      const response = await fetch(`https://grivencebackendw.onrender.com/api/photos/${code.trim()}`);
+      const response = await fetch(`${PHOTOS_API_URL}/${encodeURIComponent(code.trim())}`);
       
       if (!response.ok) {
         if (response.status === 404) {
