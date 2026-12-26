@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PHOTOS_API_URL } from "./api";
 
 const Report = () => {
   const [reports, setReports] = useState([]);
@@ -6,7 +7,7 @@ const Report = () => {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        const response = await fetch('https://grivencebackendw.onrender.com/api/photos');
+        const response = await fetch(PHOTOS_API_URL);
         if (response.ok) {
           const data = await response.json();
           setReports(data.map(item => ({
